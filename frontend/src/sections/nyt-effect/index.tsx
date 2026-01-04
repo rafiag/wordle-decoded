@@ -64,18 +64,6 @@ export default function BoldNYTEffectSection() {
 
                 /* Scroll indicator gradient on right edge for mobile */
                 @media (max-width: 1024px) {
-                    .nyt-table-container::after {
-                        content: '';
-                        position: absolute;
-                        top: 0;
-                        right: 0;
-                        bottom: 0;
-                        width: 40px;
-                        background: linear-gradient(to left, var(--bg-card), transparent);
-                        pointer-events: none;
-                        border-radius: 0 12px 12px 0;
-                    }
-
                     .nyt-table-container::-webkit-scrollbar {
                         height: 6px;
                     }
@@ -89,6 +77,7 @@ export default function BoldNYTEffectSection() {
                         background: rgba(255, 255, 255, 0.05);
                     }
                 }
+
 
                 .nyt-metrics-table {
                     width: 100%;

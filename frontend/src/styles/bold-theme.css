@@ -599,30 +599,20 @@
 }
 
 .theme-bold .pattern-block {
-    width: 80px;
-    height: 80px;
+    /* Dynamic sizing: scales between 40px-80px based on viewport width */
+    width: clamp(40px, 12vw, 80px);
+    height: clamp(40px, 12vw, 80px);
     background: var(--bg-secondary);
     border: 3px solid var(--border-color);
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 40px;
+    /* Font size scales proportionally with block size */
+    font-size: clamp(20px, 6vw, 40px);
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     user-select: none;
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-    .theme-bold .pattern-input-row {
-        gap: 20px;
-    }
-
-    .theme-bold .pattern-block {
-        width: 72px;
-        height: 72px;
-        font-size: 36px;
-    }
 }
 
 @media (max-width: 768px) {
@@ -631,14 +621,8 @@
         gap: 20px;
     }
 
-    .theme-bold .pattern-block {
-        width: 64px;
-        height: 64px;
-        font-size: 32px;
-    }
-
     .theme-bold .pattern-input-blocks {
-        gap: 8px;
+        gap: clamp(4px, 1.5vw, 10px);
     }
 }
 
@@ -1336,21 +1320,22 @@
 
 .theme-bold .trap-lock-row {
     display: flex;
-    gap: 12px;
+    /* Dynamic gap: scales between 6px-12px based on viewport width */
+    gap: clamp(6px, 2vw, 12px);
     margin-bottom: 24px;
     /* Reduced from 48px */
 }
 
 @media (max-width: 767px) {
     .theme-bold .trap-lock-row {
-        gap: 8px;
         margin-bottom: 16px;
     }
 }
 
 .theme-bold .trap-lock-tile {
-    width: 60px;
-    height: 60px;
+    /* Dynamic sizing: scales between 30px-60px based on viewport width */
+    width: clamp(30px, 10vw, 60px);
+    height: clamp(30px, 10vw, 60px);
     background: var(--bg-secondary);
     border: 3px solid var(--border-color);
     border-radius: 12px;
@@ -1358,21 +1343,15 @@
     align-items: center;
     justify-content: center;
     font-family: var(--font-mono);
-    font-size: 32px;
+    /* Font size scales proportionally with tile size */
+    font-size: clamp(15px, 5vw, 32px);
     font-weight: 700;
     color: var(--text-primary);
     position: relative;
     transition: all 0.2s ease;
 }
 
-@media (max-width: 767px) {
-    .theme-bold .trap-lock-tile {
-        width: 36px;
-        height: 36px;
-        font-size: 18px;
-        border-width: 2px;
-    }
-}
+
 
 .theme-bold .trap-lock-tile.is-variable {
     border-color: var(--accent-orange);
@@ -1843,18 +1822,6 @@
 
     .theme-bold .overflow-x-auto::-webkit-scrollbar-track {
         background: rgba(255, 255, 255, 0.05);
-    }
-
-    /* Fade gradient to indicate more content */
-    .theme-bold .overflow-x-auto::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 30px;
-        background: linear-gradient(to left, var(--bg-card), transparent);
-        pointer-events: none;
     }
 }
 
