@@ -55,7 +55,7 @@ export const StreakChart = memo(function StreakChart({ data, maxEasyStreak, maxH
                 </div>
             </div>
 
-            <div className="flex-grow relative">
+            <div className="relative h-[300px]">
                 <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" opacity={0.3} />
