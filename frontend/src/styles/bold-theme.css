@@ -1367,9 +1367,9 @@
 
 @media (max-width: 767px) {
     .theme-bold .trap-lock-tile {
-        width: 48px;
-        height: 48px;
-        font-size: 24px;
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
         border-width: 2px;
     }
 }
