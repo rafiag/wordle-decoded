@@ -105,23 +105,38 @@ def _calculate_nyt_effect(db: Session) -> dict:
     }
 
 def _get_community_mood(db: Session) -> dict:
-    """Calculate community mood statistics."""
+    """Calculate community mood statistics based on tweet-level sentiment distribution."""
     from backend.api.utils import get_mood_label
 
     avg_sentiment = db.query(func.avg(TweetSentiment.avg_sentiment)).scalar() or 0.0
 
-    # Count positive tweets (sentiment > 0)
-    total_days = db.query(func.count(TweetSentiment.id)).scalar() or 1
-    positive_days = db.query(func.count(TweetSentiment.id))\
-        .filter(TweetSentiment.avg_sentiment > 0)\
-        .scalar() or 0
+    # Sum all tweet sentiment counts across all days
+    counts = db.query(
+        func.sum(TweetSentiment.very_pos_count).label('very_pos'),
+        func.sum(TweetSentiment.pos_count).label('pos'),
+        func.sum(TweetSentiment.neu_count).label('neu'),
+        func.sum(TweetSentiment.neg_count).label('neg'),
+        func.sum(TweetSentiment.very_neg_count).label('very_neg')
+    ).first()
 
-    positive_pct = (positive_days / total_days * 100) if total_days > 0 else 0
+    # Calculate total and percentages
+    total_tweets = (
+        (counts.very_pos or 0) + 
+        (counts.pos or 0) + 
+        (counts.neu or 0) + 
+        (counts.neg or 0) + 
+        (counts.very_neg or 0)
+    )
+    
+    positive_pct = (((counts.very_pos or 0) + (counts.pos or 0)) / total_tweets * 100) if total_tweets > 0 else 0
+    negative_pct = (((counts.very_neg or 0) + (counts.neg or 0)) / total_tweets * 100) if total_tweets > 0 else 0
+    
     mood_label = get_mood_label(positive_pct)
 
     return {
         "avg_sentiment": round(avg_sentiment, 3),
         "positive_pct": round(positive_pct, 1),
+        "negative_pct": round(negative_pct, 1),
         "mood_label": mood_label
     }
 
@@ -188,6 +203,7 @@ def get_at_a_glance_stats(db: Session = Depends(get_db)):
                 "community_mood": {
                     "avg_sentiment": latest.community_sentiment,
                     "positive_pct": latest.positive_pct,
+                    "negative_pct": latest.negative_pct,
                     "mood_label": latest.mood_label
                 }
             }

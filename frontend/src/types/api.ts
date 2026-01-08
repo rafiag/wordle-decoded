@@ -35,6 +35,7 @@ export interface AtAGlanceStats {
   community_mood: {
     avg_sentiment: number
     positive_pct: number
+    negative_pct: number
     mood_label: string
   }
   success_rate: number

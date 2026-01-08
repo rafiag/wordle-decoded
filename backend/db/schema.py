@@ -167,6 +167,7 @@ class GlobalStats(Base):
     community_sentiment = Column(Float)
     mood_label = Column(String)
     positive_pct = Column(Float)
+    negative_pct = Column(Float)
     
     nyt_effect_delta = Column(Float)
     nyt_effect_direction = Column(String)

@@ -36,7 +36,7 @@ export default function BoldAtAGlanceSection() {
             <div className="section-header">
                 <h2 className="section-title">At a Glance</h2>
                 <p className="section-description">
-                    The big picture: key metrics from over 500 days of Wordle puzzles, tweets, and player performance.
+                    The big picture: key metrics from over 300+ days of Wordle puzzles, tweets, and player performance.
                 </p>
             </div>
 
@@ -58,8 +58,8 @@ export default function BoldAtAGlanceSection() {
                 />
                 <StatCard
                     icon="😊"
-                    value={stats?.community_mood.mood_label || '---'}
-                    label={stats ? `Community Mood (${stats.community_mood.positive_pct.toFixed(2)}% positive)` : 'Community Mood'}
+                    value="Mixed"
+                    label={stats ? `Community Mood (${stats.community_mood.positive_pct.toFixed(0)}% positive vs ${stats.community_mood.negative_pct.toFixed(0)}% negative)` : 'Community Mood'}
                     variant="gray"
                     isLoading={loading}
                 />

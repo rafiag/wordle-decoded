@@ -73,15 +73,24 @@ def transform_global_stats_data(games_df: pd.DataFrame, tweets_df: pd.DataFrame,
     # 3. Community Stats
     if not tweets_df.empty:
         avg_sentiment = tweets_df['avg_sentiment'].mean()
-        # Positive Pct (Rows with sentiment > 0 / Total Rows)
-        positive_days = (tweets_df['avg_sentiment'] > 0).sum()
-        positive_pct = (positive_days / len(tweets_df)) * 100
+        
+        # Sum all tweet sentiment counts across all days
+        total_very_pos = tweets_df['very_pos_count'].sum() if 'very_pos_count' in tweets_df.columns else 0
+        total_pos = tweets_df['pos_count'].sum() if 'pos_count' in tweets_df.columns else 0
+        total_neu = tweets_df['neu_count'].sum() if 'neu_count' in tweets_df.columns else 0
+        total_neg = tweets_df['neg_count'].sum() if 'neg_count' in tweets_df.columns else 0
+        total_very_neg = tweets_df['very_neg_count'].sum() if 'very_neg_count' in tweets_df.columns else 0
+        
+        total_tweets = total_very_pos + total_pos + total_neu + total_neg + total_very_neg
+        positive_pct = ((total_very_pos + total_pos) / total_tweets * 100) if total_tweets > 0 else 0.0
+        negative_pct = ((total_very_neg + total_neg) / total_tweets * 100) if total_tweets > 0 else 0.0
 
         from backend.api.utils import get_mood_label
         mood_label = get_mood_label(positive_pct)
     else:
         avg_sentiment = 0.0
         positive_pct = 0.0
+        negative_pct = 0.0
         mood_label = "N/A"
 
     # NYT Effect
@@ -133,6 +142,7 @@ def transform_global_stats_data(games_df: pd.DataFrame, tweets_df: pd.DataFrame,
         "community_sentiment": float(avg_sentiment),
         "mood_label": mood_label,
         "positive_pct": float(positive_pct),
+        "negative_pct": float(negative_pct),
 
         "nyt_effect_delta": float(nyt_delta),
         "nyt_effect_direction": "increase" if nyt_delta > 0 else "decrease"
