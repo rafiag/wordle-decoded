@@ -1,7 +1,7 @@
 # Multi-stage build for frontend
 
 # Stage 1: Development
-FROM node:20-alpine AS development
+FROM node:24-alpine AS development
 WORKDIR /app
 
 # Copy package files
@@ -20,7 +20,7 @@ EXPOSE 3000
 CMD ["npm", "run", "dev"]
 
 # Stage 2: Build
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 
 # Copy package files
