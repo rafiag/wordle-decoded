@@ -56,20 +56,27 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+def cors_error_headers(request: Request) -> dict:
+    """CORS headers for error responses, only for allow-listed origins (never echo arbitrary Origins)."""
+    origin = request.headers.get("origin")
+    if origin not in cors_origins:
+        return {}
+    return {
+        "Access-Control-Allow-Origin": origin,
+        "Access-Control-Allow-Credentials": "true",
+        "Access-Control-Allow-Methods": "*",
+        "Access-Control-Allow-Headers": "*",
+        "Vary": "Origin",
+    }
+
 # Global error handler to ensure CORS headers on 500s
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     logger.error(f"Unhandled exception: {exc}", exc_info=True)
-    origin = request.headers.get("origin", "*")
     return JSONResponse(
         status_code=500,
         content={"status": "error", "message": "Internal Server Error"},
-        headers={
-            "Access-Control-Allow-Origin": origin,
-            "Access-Control-Allow-Credentials": "true",
-            "Access-Control-Allow-Methods": "*",
-            "Access-Control-Allow-Headers": "*",
-        }
+        headers=cors_error_headers(request),
     )
 
 # Handle Starlette/FastAPI exceptions like 404s
@@ -77,16 +84,10 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(request: Request, exc: StarletteHTTPException):
-    origin = request.headers.get("origin", "*")
     return JSONResponse(
         status_code=exc.status_code,
         content={"status": "error", "message": exc.detail},
-        headers={
-            "Access-Control-Allow-Origin": origin,
-            "Access-Control-Allow-Credentials": "true",
-            "Access-Control-Allow-Methods": "*",
-            "Access-Control-Allow-Headers": "*",
-        }
+        headers=cors_error_headers(request),
     )
 
 from backend.api.schemas import APIResponse
